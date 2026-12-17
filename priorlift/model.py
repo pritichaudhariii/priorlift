@@ -28,8 +28,8 @@ import arviz as az
 import numpy as np
 import pymc as pm
 import pytensor.tensor as pt
-import pytensor.xtensor as ptx
 from pymc_marketing.mmm.transformers import geometric_adstock, logistic_saturation
+from pytensor.xtensor.type import as_xtensor
 
 from priorlift.simulate import CHANNELS, Array
 from priorlift.store import Observed
@@ -99,7 +99,7 @@ def search_deviation(data: Observed) -> Array:
     used = live & data.training
     center = (logs * used).sum(axis=1) / used.sum(axis=1)
     level = (data.conversions * data.training).sum(axis=1) / data.training.sum(axis=1)
-    return np.where(live, logs - center[:, None], 0.0) * level[:, None]
+    return np.asarray(np.where(live, logs - center[:, None], 0.0) * level[:, None])
 
 
 def build(
@@ -136,9 +136,9 @@ def build(
         varies = np.array([1.0, 1.0, 0.0 if capture else 1.0])
         geo_scale = pt.exp(spread * z_geo * varies)
 
-        x = ptx.as_xtensor(spend, dims=("geo", "week", "channel"))
-        alpha = ptx.as_xtensor(carryover, dims=("channel",))
-        lam = ptx.as_xtensor(steepness, dims=("channel",))
+        x = as_xtensor(spend, dims=("geo", "week", "channel"))
+        alpha = as_xtensor(carryover, dims=("channel",))
+        lam = as_xtensor(steepness, dims=("channel",))
         carried = geometric_adstock(x, alpha, l_max=CARRYOVER_WEEKS, dim="week", normalize=True)
         shape = logistic_saturation(carried, lam).transpose("geo", "week", "channel").values
         response = geo_scale[:, None, :] * shape
@@ -154,7 +154,7 @@ def build(
         level_spread = pm.HalfNormal("level_spread", 0.3)
         z_level = pm.Normal("z_level", 0.0, 1.0, dims="geo")
         effects = pm.Normal("control_effect", 0.0, 0.15, dims="control")
-        base = (level + level_spread * z_level)[:, None] + pt.dot(controls(data), effects)
+        base = (level + level_spread * z_level)[:, None] + (controls(data) * effects).sum(axis=2)
 
         # A week that is good everywhere is one observation, not thirty.
         week_spread = pm.HalfNormal("week_spread", 0.03)
@@ -205,7 +205,7 @@ def fit(
     cores: int | None = None,
 ) -> az.InferenceData:
     with build(data, value, roi, capture):
-        return pm.sample(
+        trace: az.InferenceData = pm.sample(
             draws=draws,
             tune=tune,
             chains=chains,
@@ -215,6 +215,7 @@ def fit(
             target_accept=0.9,
             progressbar=False,
         )
+    return trace
 
 
 SAMPLED = (

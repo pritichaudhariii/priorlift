@@ -1,0 +1,34 @@
+name: Experiment
+
+# Every market is an independent simulation, so each runs on its own machine.
+on:
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: JSON list of seeds
+        default: "[1, 2, 3, 4, 5, 6, 7, 8]"
+      draws:
+        default: "1000"
+
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ${{ fromJSON(inputs.seeds) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.lock && pip install --no-deps -e .
+      - run: >
+          priorlift market --seed ${{ matrix.seed }} --draws ${{ inputs.draws }}
+          --tune ${{ inputs.draws }} --out results/market-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-${{ matrix.seed }}
+          path: results/market-${{ matrix.seed }}.json

@@ -1,0 +1,322 @@
+{
+ "seed": 7,
+ "truth": {
+  "brand": 1.5192650028335368,
+  "social": 1.9707628556238883,
+  "search": 0.9262807969703494
+ },
+ "field_truth": {
+  "brand": 1.5606207304386919,
+  "social": 2.0249382001006118,
+  "search": 0.9262807969703494
+ },
+ "readouts": {
+  "brand": {
+   "channel": "brand",
+   "roi": 1.0703232516655734,
+   "posterior_se": 0.08301692858735367,
+   "placebo_se": 0.3008159040263274,
+   "withheld": 384849.3576451739,
+   "se": 0.3008159040263274
+  },
+  "search": {
+   "channel": "search",
+   "roi": 0.3743368818454032,
+   "posterior_se": 0.1526157861292961,
+   "placebo_se": 0.4651448195333116,
+   "withheld": 285281.06994555914,
+   "se": 0.4651448195333116
+  },
+  "social": {
+   "channel": "social",
+   "roi": 1.94682062160445,
+   "posterior_se": 0.13100938389966982,
+   "placebo_se": 0.4031772769146323,
+   "withheld": 290108.1673584855,
+   "se": 0.4031772769146323
+  }
+ },
+ "priors": {
+  "brand": {
+   "median": 1.0307174474665537,
+   "log_sd": 0.27533774546544876
+  },
+  "search": {
+   "median": 0.4571629385718835,
+   "log_sd": 0.5908653667278864
+  },
+  "social": {
+   "median": 1.9063712665709547,
+   "log_sd": 0.20492306553963774
+  }
+ },
+ "fits": {
+  "uncalibrated": {
+   "roi": {
+    "brand": {
+     "mean": 1.1438710863258355,
+     "median": 1.139607218576629,
+     "low": 0.9719569373144507,
+     "high": 1.331118071356387
+    },
+    "social": {
+     "mean": 1.6254426683981702,
+     "median": 1.6138046950899998,
+     "low": 1.2997147016337616,
+     "high": 1.996329648642165
+    },
+    "search": {
+     "mean": 3.7830426511912076,
+     "median": 3.7567100921941927,
+     "low": 3.366625550296789,
+     "high": 4.288615074060304
+    }
+   },
+   "parameters": {
+    "noise": 6.88770412641672,
+    "noise_memory": 0.38908155474332956,
+    "week_spread": 0.012227492819148976
+   },
+   "diagnostics": {
+    "max_rhat": 1.01,
+    "min_ess_bulk": 497.0,
+    "min_ess_tail": 501.0,
+    "divergences": 0.0
+   },
+   "forecast": {
+    "geo_week_mape": 0.04583571299602947,
+    "national_week_mape": 0.014324784882412313,
+    "coverage_90": 0.8769230769230769,
+    "last_year_geo_week_mape": 0.08161153146755926,
+    "last_year_national_week_mape": 0.030040459776811843
+   },
+   "plan": {
+    "shares": {
+     "brand": 0.26000000000000006,
+     "social": 0.3400000000000001,
+     "search": 0.39999999999999997
+    },
+    "predicted_weekly_gain": 177706.1223028884,
+    "predicted_interval": [
+     145454.83516605524,
+     209469.56755981097
+    ],
+    "chance_of_gain": 1.0,
+    "true_weekly_gain": -63912.94176956406
+   }
+  },
+  "lift_priors_only": {
+   "roi": {
+    "brand": {
+     "mean": 1.1306757949750554,
+     "median": 1.1254713713953124,
+     "low": 0.9673166391839466,
+     "high": 1.3118289013340978
+    },
+    "social": {
+     "mean": 1.7074823219134774,
+     "median": 1.6952625820937084,
+     "low": 1.4281962235419108,
+     "high": 2.025839218223547
+    },
+    "search": {
+     "mean": 3.6771193538026377,
+     "median": 3.6600777748778306,
+     "low": 3.275664471177253,
+     "high": 4.130651009294959
+    }
+   },
+   "parameters": {
+    "noise": 6.888067786571426,
+    "noise_memory": 0.38824025644651305,
+    "week_spread": 0.012045911287758945
+   },
+   "diagnostics": {
+    "max_rhat": 1.0,
+    "min_ess_bulk": 600.0,
+    "min_ess_tail": 815.0,
+    "divergences": 0.0
+   },
+   "forecast": {
+    "geo_week_mape": 0.04590493708106798,
+    "national_week_mape": 0.01443914655981491,
+    "coverage_90": 0.882051282051282,
+    "last_year_geo_week_mape": 0.08161153146755926,
+    "last_year_national_week_mape": 0.030040459776811843
+   },
+   "plan": {
+    "shares": {
+     "brand": 0.25000000000000006,
+     "social": 0.3500000000000001,
+     "search": 0.39999999999999997
+    },
+    "predicted_weekly_gain": 176635.86249217007,
+    "predicted_interval": [
+     144369.75096390914,
+     208433.81828812644
+    ],
+    "chance_of_gain": 1.0,
+    "true_weekly_gain": -65723.13092018012
+   }
+  },
+  "capture_only": {
+   "roi": {
+    "brand": {
+     "mean": 1.143654847218227,
+     "median": 1.1409091963987206,
+     "low": 0.9664197199311261,
+     "high": 1.3305854254038263
+    },
+    "social": {
+     "mean": 1.6192663389555404,
+     "median": 1.6076481663754703,
+     "low": 1.2834444074531113,
+     "high": 1.9797121535562443
+    },
+    "search": {
+     "mean": 1.1775891593370027,
+     "median": 0.9709631380347685,
+     "low": 0.23385038752975035,
+     "high": 2.849341213431661
+    }
+   },
+   "parameters": {
+    "noise": 6.88232801454012,
+    "noise_memory": 0.3887895292762368,
+    "week_spread": 0.01214705808614331,
+    "captured_demand": 0.11404168125845471,
+    "captured_spread": 0.02156700461514517
+   },
+   "diagnostics": {
+    "max_rhat": 1.01,
+    "min_ess_bulk": 499.0,
+    "min_ess_tail": 432.0,
+    "divergences": 0.0
+   },
+   "forecast": {
+    "geo_week_mape": 0.045748845471541025,
+    "national_week_mape": 0.014511589306232168,
+    "coverage_90": 0.8794871794871795,
+    "last_year_geo_week_mape": 0.08161153146755926,
+    "last_year_national_week_mape": 0.030040459776811843
+   },
+   "plan": {
+    "shares": {
+     "brand": 0.38,
+     "social": 0.38,
+     "search": 0.24
+    },
+    "predicted_weekly_gain": 5919.825427965678,
+    "predicted_interval": [
+     -25694.27485983601,
+     26207.81719079601
+    ],
+    "chance_of_gain": 0.702125,
+    "true_weekly_gain": 16865.723537715152
+   }
+  },
+  "calibrated": {
+   "roi": {
+    "brand": {
+     "mean": 1.1268383248186251,
+     "median": 1.118285165214902,
+     "low": 0.9705041660742174,
+     "high": 1.30727877036111
+    },
+    "social": {
+     "mean": 1.697701748680147,
+     "median": 1.6899308863530886,
+     "low": 1.4027754987664893,
+     "high": 2.028236903402532
+    },
+    "search": {
+     "mean": 0.4991759285173316,
+     "median": 0.42275903222350264,
+     "low": 0.16297916039545746,
+     "high": 1.0903262438912715
+    }
+   },
+   "parameters": {
+    "noise": 6.883358261849353,
+    "noise_memory": 0.38887831303062775,
+    "week_spread": 0.011991622204817629,
+    "captured_demand": 0.14279897182493376,
+    "captured_spread": 0.021017620084408422
+   },
+   "diagnostics": {
+    "max_rhat": 1.01,
+    "min_ess_bulk": 548.0,
+    "min_ess_tail": 598.0,
+    "divergences": 0.0
+   },
+   "forecast": {
+    "geo_week_mape": 0.045745805960001856,
+    "national_week_mape": 0.014609277299719031,
+    "coverage_90": 0.8794871794871795,
+    "last_year_geo_week_mape": 0.08161153146755926,
+    "last_year_national_week_mape": 0.030040459776811843
+   },
+   "plan": {
+    "shares": {
+     "brand": 0.44999999999999996,
+     "social": 0.41,
+     "search": 0.14
+    },
+    "predicted_weekly_gain": 54140.70730279724,
+    "predicted_interval": [
+     6241.51885264364,
+     82509.19100740751
+    ],
+    "chance_of_gain": 0.963,
+    "true_weekly_gain": 37835.33381280769
+   }
+  }
+ },
+ "without_mediation": {
+  "truth": {
+   "brand": 1.5186301409235807,
+   "social": 1.9703462707477346,
+   "search": 0.9274292100593874
+  },
+  "roi": {
+   "brand": {
+    "mean": 1.332298308819561,
+    "median": 1.3277560013158356,
+    "low": 1.1538055453014107,
+    "high": 1.5261757883380764
+   },
+   "social": {
+    "mean": 1.8606394940496485,
+    "median": 1.852736763439978,
+    "low": 1.5291239415174953,
+    "high": 2.2206375160180483
+   },
+   "search": {
+    "mean": 3.7228989042466463,
+    "median": 3.710679683821487,
+    "low": 3.330960554360151,
+    "high": 4.156880072208755
+   }
+  },
+  "diagnostics": {
+   "max_rhat": 1.02,
+   "min_ess_bulk": 457.0,
+   "min_ess_tail": 416.0,
+   "divergences": 0.0
+  }
+ },
+ "budget": {
+  "current_shares": {
+   "brand": 0.424211861803573,
+   "social": 0.30394319485540766,
+   "search": 0.27184494334101933
+  },
+  "best_shares": {
+   "brand": 0.43999999999999995,
+   "social": 0.42,
+   "search": 0.14000000000000007
+  },
+  "best_weekly_gain": 38032.63909596065,
+  "weekly_media_spend": 604389.843905092
+ }
+}

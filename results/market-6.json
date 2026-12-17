@@ -1,0 +1,322 @@
+{
+ "seed": 6,
+ "truth": {
+  "brand": 1.582780869915189,
+  "social": 1.9041374856892255,
+  "search": 0.9041505891350028
+ },
+ "field_truth": {
+  "brand": 1.6252518230439335,
+  "social": 1.9550525644105903,
+  "search": 0.9041505891350028
+ },
+ "readouts": {
+  "brand": {
+   "channel": "brand",
+   "roi": 1.0001248776291012,
+   "posterior_se": 0.052177649061928885,
+   "placebo_se": 0.27686002107113966,
+   "withheld": 774370.1536269577,
+   "se": 0.27686002107113966
+  },
+  "search": {
+   "channel": "search",
+   "roi": 0.785133906971479,
+   "posterior_se": 0.1197886297278907,
+   "placebo_se": 0.6445052940400113,
+   "withheld": 523970.86932263593,
+   "se": 0.6445052940400113
+  },
+  "social": {
+   "channel": "social",
+   "roi": 2.0578027115059188,
+   "posterior_se": 0.1311119793628059,
+   "placebo_se": 0.6249632239041236,
+   "withheld": 434531.43905853154,
+   "se": 0.6249632239041236
+  }
+ },
+ "priors": {
+  "brand": {
+   "median": 0.9641143804234515,
+   "log_sd": 0.2714119087613508
+  },
+  "search": {
+   "median": 0.79779451528886,
+   "log_sd": 0.5398393440526147
+  },
+  "social": {
+   "median": 1.9706272553097257,
+   "log_sd": 0.29605042365308576
+  }
+ },
+ "fits": {
+  "uncalibrated": {
+   "roi": {
+    "brand": {
+     "mean": 0.9444067447021318,
+     "median": 0.9411293432905663,
+     "low": 0.7790220493806971,
+     "high": 1.121547604875817
+    },
+    "social": {
+     "mean": 1.575311713934686,
+     "median": 1.564849656555543,
+     "low": 1.3075201650474844,
+     "high": 1.8747023575921562
+    },
+    "search": {
+     "mean": 3.8942894452248775,
+     "median": 3.881547157266459,
+     "low": 3.5058382917277946,
+     "high": 4.326455244135913
+    }
+   },
+   "parameters": {
+    "noise": 6.732053939977556,
+    "noise_memory": 0.42133662211275624,
+    "week_spread": 0.013282187862429323
+   },
+   "diagnostics": {
+    "max_rhat": 1.0,
+    "min_ess_bulk": 738.0,
+    "min_ess_tail": 778.0,
+    "divergences": 0.0
+   },
+   "forecast": {
+    "geo_week_mape": 0.04132800434041044,
+    "national_week_mape": 0.01504249565664382,
+    "coverage_90": 0.8846153846153846,
+    "last_year_geo_week_mape": 0.07784394982355916,
+    "last_year_national_week_mape": 0.04167576467175428
+   },
+   "plan": {
+    "shares": {
+     "brand": 0.19999999999999998,
+     "social": 0.38999999999999996,
+     "search": 0.41000000000000003
+    },
+    "predicted_weekly_gain": 338043.809911946,
+    "predicted_interval": [
+     287572.67662426387,
+     389495.3725164817
+    ],
+    "chance_of_gain": 1.0,
+    "true_weekly_gain": -140937.74111265875
+   }
+  },
+  "lift_priors_only": {
+   "roi": {
+    "brand": {
+     "mean": 0.9437822662700701,
+     "median": 0.9401947850679,
+     "low": 0.7962347431956976,
+     "high": 1.104427106424768
+    },
+    "social": {
+     "mean": 1.6273184691762845,
+     "median": 1.6168868212900211,
+     "low": 1.3643846218963405,
+     "high": 1.9189532008915589
+    },
+    "search": {
+     "mean": 3.8251000707127636,
+     "median": 3.8112469596717604,
+     "low": 3.4561939006296907,
+     "high": 4.230946450595133
+    }
+   },
+   "parameters": {
+    "noise": 6.734445395122609,
+    "noise_memory": 0.42074575444469464,
+    "week_spread": 0.013218410496275371
+   },
+   "diagnostics": {
+    "max_rhat": 1.0,
+    "min_ess_bulk": 583.0,
+    "min_ess_tail": 568.0,
+    "divergences": 0.0
+   },
+   "forecast": {
+    "geo_week_mape": 0.041328375368298954,
+    "national_week_mape": 0.014947127230837243,
+    "coverage_90": 0.8871794871794871,
+    "last_year_geo_week_mape": 0.07784394982355916,
+    "last_year_national_week_mape": 0.04167576467175428
+   },
+   "plan": {
+    "shares": {
+     "brand": 0.19999999999999998,
+     "social": 0.38999999999999996,
+     "search": 0.41000000000000003
+    },
+    "predicted_weekly_gain": 335539.0823483985,
+    "predicted_interval": [
+     287234.79268930986,
+     384382.4804030084
+    ],
+    "chance_of_gain": 1.0,
+    "true_weekly_gain": -140937.74111265875
+   }
+  },
+  "capture_only": {
+   "roi": {
+    "brand": {
+     "mean": 0.919158802085643,
+     "median": 0.9153364739087053,
+     "low": 0.7539892430711185,
+     "high": 1.09681475989599
+    },
+    "social": {
+     "mean": 1.5612383811640254,
+     "median": 1.5521613784981225,
+     "low": 1.297402042248987,
+     "high": 1.8613043921300085
+    },
+    "search": {
+     "mean": 1.5740909642737808,
+     "median": 1.4375934521557063,
+     "low": 0.3014040253615376,
+     "high": 3.302120721480858
+    }
+   },
+   "parameters": {
+    "noise": 6.731427092155162,
+    "noise_memory": 0.4218094140371717,
+    "week_spread": 0.013304192576051225,
+    "captured_demand": 0.10295310170352794,
+    "captured_spread": 0.018473223519995554
+   },
+   "diagnostics": {
+    "max_rhat": 1.01,
+    "min_ess_bulk": 487.0,
+    "min_ess_tail": 570.0,
+    "divergences": 0.0
+   },
+   "forecast": {
+    "geo_week_mape": 0.04132667629959548,
+    "national_week_mape": 0.015012657739706241,
+    "coverage_90": 0.8846153846153846,
+    "last_year_geo_week_mape": 0.07784394982355916,
+    "last_year_national_week_mape": 0.04167576467175428
+   },
+   "plan": {
+    "shares": {
+     "brand": 0.19999999999999998,
+     "social": 0.38999999999999996,
+     "search": 0.41000000000000003
+    },
+    "predicted_weekly_gain": 76398.12410576844,
+    "predicted_interval": [
+     -72785.88711138621,
+     271215.45655638597
+    ],
+    "chance_of_gain": 0.712125,
+    "true_weekly_gain": -140937.74111265875
+   }
+  },
+  "calibrated": {
+   "roi": {
+    "brand": {
+     "mean": 0.9096130193103262,
+     "median": 0.9053509402168127,
+     "low": 0.7652653966578842,
+     "high": 1.0664547829543323
+    },
+    "social": {
+     "mean": 1.6046573527190535,
+     "median": 1.6004326427781879,
+     "low": 1.3384346948923376,
+     "high": 1.890737478362962
+    },
+    "search": {
+     "mean": 1.0113933330233513,
+     "median": 0.8793124588422223,
+     "low": 0.34691932187671476,
+     "high": 2.1552101974117432
+    }
+   },
+   "parameters": {
+    "noise": 6.7315721614107895,
+    "noise_memory": 0.4214927708920243,
+    "week_spread": 0.013238872349799338,
+    "captured_demand": 0.127402978956931,
+    "captured_spread": 0.017600632258269824
+   },
+   "diagnostics": {
+    "max_rhat": 1.01,
+    "min_ess_bulk": 416.0,
+    "min_ess_tail": 516.0,
+    "divergences": 0.0
+   },
+   "forecast": {
+    "geo_week_mape": 0.04137364681188506,
+    "national_week_mape": 0.015009709312952112,
+    "coverage_90": 0.8846153846153846,
+    "last_year_geo_week_mape": 0.07784394982355916,
+    "last_year_national_week_mape": 0.04167576467175428
+   },
+   "plan": {
+    "shares": {
+     "brand": 0.24,
+     "social": 0.5,
+     "search": 0.26
+    },
+    "predicted_weekly_gain": 40520.378244909596,
+    "predicted_interval": [
+     4204.936164489553,
+     75700.36836596348
+    ],
+    "chance_of_gain": 0.96475,
+    "true_weekly_gain": -40568.807179884054
+   }
+  }
+ },
+ "without_mediation": {
+  "truth": {
+   "brand": 1.581164615895723,
+   "social": 1.9036530125234645,
+   "search": 0.904763985205541
+  },
+  "roi": {
+   "brand": {
+    "mean": 1.1434889244920852,
+    "median": 1.1404570055421654,
+    "low": 0.9680401427763429,
+    "high": 1.329012371217967
+   },
+   "social": {
+    "mean": 1.7921644586628926,
+    "median": 1.781662427973615,
+    "low": 1.515828053878365,
+    "high": 2.0983828133827482
+   },
+   "search": {
+    "mean": 3.9061171676689317,
+    "median": 3.891164367820532,
+    "low": 3.5243980524532317,
+    "high": 4.3537247898433
+   }
+  },
+  "diagnostics": {
+   "max_rhat": 1.0,
+   "min_ess_bulk": 618.0,
+   "min_ess_tail": 689.0,
+   "divergences": 0.0
+  }
+ },
+ "budget": {
+  "current_shares": {
+   "brand": 0.3853938508565346,
+   "social": 0.3373193761798687,
+   "search": 0.27728677296359683
+  },
+  "best_shares": {
+   "brand": 0.43999999999999995,
+   "social": 0.41999999999999993,
+   "search": 0.14000000000000004
+  },
+  "best_weekly_gain": 56966.54112091195,
+  "weekly_media_spend": 926515.7240619744
+ }
+}

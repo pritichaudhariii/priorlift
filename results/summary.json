@@ -1,0 +1,180 @@
+{
+ "markets": 8,
+ "arms": {
+  "uncalibrated": {
+   "estimate_over_truth": {
+    "brand": 0.8685114731593071,
+    "social": 0.7707436599128454,
+    "search": 4.402205901501084
+   },
+   "estimate_over_truth_range": {
+    "brand": [
+     0.5946049520683147,
+     1.1940276735153965
+    ],
+    "social": [
+     0.7027108474079621,
+     0.8218154772522253
+    ],
+    "search": [
+     4.055692511905163,
+     4.815731381523221
+    ]
+   },
+   "interval_covers_truth": {
+    "brand": 4,
+    "social": 1,
+    "search": 0
+   },
+   "true_weekly_gain": -89710.68532077165,
+   "true_weekly_gain_range": [
+    -140937.74111265875,
+    -63912.94176956406
+   ],
+   "predicted_weekly_gain": 256928.97070721828,
+   "plans_that_lose_money": 8,
+   "geo_week_mape": 0.044639527482404254,
+   "national_week_mape": 0.015645077597622983,
+   "coverage_90": 0.8701923076923077,
+   "last_year_geo_week_mape": 0.08831246029693596,
+   "last_year_national_week_mape": 0.05386763151613388,
+   "worst_rhat": 1.01,
+   "least_ess": 472.0,
+   "divergences": 0.0
+  },
+  "lift_priors_only": {
+   "estimate_over_truth": {
+    "brand": 0.8725879170550304,
+    "social": 0.8526178965971946,
+    "search": 4.269179445298917
+   },
+   "estimate_over_truth_range": {
+    "brand": [
+     0.5940144987462976,
+     1.1663666174037728
+    ],
+    "social": [
+     0.7897384365278967,
+     0.9376581995109401
+    ],
+    "search": [
+     3.9513695920816883,
+     4.712254439421571
+    ]
+   },
+   "interval_covers_truth": {
+    "brand": 3,
+    "social": 5,
+    "search": 0
+   },
+   "true_weekly_gain": -89317.11930195522,
+   "true_weekly_gain_range": [
+    -140937.74111265875,
+    -65723.13092018012
+   ],
+   "predicted_weekly_gain": 249675.46668530378,
+   "plans_that_lose_money": 8,
+   "geo_week_mape": 0.04461044742328682,
+   "national_week_mape": 0.01554320618483213,
+   "coverage_90": 0.8708333333333333,
+   "last_year_geo_week_mape": 0.08831246029693596,
+   "last_year_national_week_mape": 0.05386763151613388,
+   "worst_rhat": 1.02,
+   "least_ess": 333.0,
+   "divergences": 1.0
+  },
+  "capture_only": {
+   "estimate_over_truth": {
+    "brand": 0.8678919214931713,
+    "social": 0.7671940214939204,
+    "search": 1.3550791686994885
+   },
+   "estimate_over_truth_range": {
+    "brand": [
+     0.5783090327328458,
+     1.2021151694502732
+    ],
+    "social": [
+     0.6973534485027826,
+     0.815749171336261
+    ],
+    "search": [
+     0.6850995356237538,
+     2.1255180298192786
+    ]
+   },
+   "interval_covers_truth": {
+    "brand": 3,
+    "social": 2,
+    "search": 8
+   },
+   "true_weekly_gain": -42216.81557066459,
+   "true_weekly_gain_range": [
+    -140937.74111265875,
+    41238.78343104571
+   ],
+   "predicted_weekly_gain": 31549.66655828729,
+   "plans_that_lose_money": 6,
+   "geo_week_mape": 0.044461976804732906,
+   "national_week_mape": 0.015527502309712973,
+   "coverage_90": 0.8698717948717949,
+   "last_year_geo_week_mape": 0.08831246029693596,
+   "last_year_national_week_mape": 0.05386763151613388,
+   "worst_rhat": 1.01,
+   "least_ess": 274.0,
+   "divergences": 0.0
+  },
+  "calibrated": {
+   "estimate_over_truth": {
+    "brand": 0.8684733922080652,
+    "social": 0.8472240293355813,
+    "search": 0.9139914755799052
+   },
+   "estimate_over_truth_range": {
+    "brand": [
+     0.5720001785625098,
+     1.1796367393632736
+    ],
+    "social": [
+     0.7906405832211578,
+     0.9311449891790985
+    ],
+    "search": [
+     0.4564048327529296,
+     1.4868614045645152
+    ]
+   },
+   "interval_covers_truth": {
+    "brand": 3,
+    "social": 3,
+    "search": 8
+   },
+   "true_weekly_gain": 7693.456025670632,
+   "true_weekly_gain_range": [
+    -102141.52475631516,
+    46191.16433323454
+   ],
+   "predicted_weekly_gain": 36590.70581908387,
+   "plans_that_lose_money": 2,
+   "geo_week_mape": 0.044440917610376204,
+   "national_week_mape": 0.01539981486577428,
+   "coverage_90": 0.8692307692307693,
+   "last_year_geo_week_mape": 0.08831246029693596,
+   "last_year_national_week_mape": 0.05386763151613388,
+   "worst_rhat": 1.01,
+   "least_ess": 281.0,
+   "divergences": 2.0
+  }
+ },
+ "unlinked_over_truth": {
+  "brand": 1.0083009873315918,
+  "social": 0.8948986191467873,
+  "search": 4.395886970054686
+ },
+ "unlinked_worst_rhat": 1.02,
+ "best_weekly_gain": 42424.528561941755,
+ "weekly_media_spend": 772093.1681134991,
+ "readouts_within_1.645_se": 22,
+ "readouts_within_1.645_posterior_se": 9,
+ "readouts": 24
+}

@@ -21,7 +21,16 @@ def main(argv: list[str] | None = None) -> int:
     bids.add_argument("--years", type=int, default=300)
     bids.add_argument("--out", type=Path, required=True)
 
+    report = commands.add_parser("report", help="rebuild docs/ from results/")
+    report.add_argument("--results", type=Path, default=Path("results"))
+    report.add_argument("--docs", type=Path, default=Path("docs"))
+
     args = parser.parse_args(argv)
+    if args.command == "report":
+        from priorlift.report import write
+
+        write(args.results, args.docs)
+        return 0
     if args.command == "market":
         from priorlift.experiment import simulate_market
         from priorlift.simulate import World

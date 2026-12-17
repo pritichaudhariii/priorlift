@@ -8,7 +8,7 @@ on:
         description: JSON list of seeds
         default: "[1, 2, 3, 4, 5, 6, 7, 8]"
       draws:
-        default: "1000"
+        default: "2000"
 
 jobs:
   market:
@@ -27,7 +27,7 @@ jobs:
       - run: pip install -r requirements.lock && pip install --no-deps -e .
       - run: >
           priorlift market --seed ${{ matrix.seed }} --draws ${{ inputs.draws }}
-          --tune ${{ inputs.draws }} --out results/market-${{ matrix.seed }}.json
+          --tune 1000 --out results/market-${{ matrix.seed }}.json
       - uses: actions/upload-artifact@v4
         with:
           name: market-${{ matrix.seed }}

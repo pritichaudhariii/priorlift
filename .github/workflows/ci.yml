@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.lock && pip install --no-deps -e .
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy priorlift
+      - run: pytest -q
+      - name: The bid results reproduce
+        run: |
+          priorlift bids --out /tmp/bids.json
+          python -c "
+          import json, math
+          def flat(x, at=''):
+              if isinstance(x, dict):
+                  return {k: v for a, b in x.items() for k, v in flat(b, f'{at}/{a}').items()}
+              return {at: x}
+          a, b = (flat(json.load(open(p))) for p in ('/tmp/bids.json', 'results/bids.json'))
+          assert a.keys() == b.keys()
+          off = {k for k in a if not math.isclose(a[k], b[k], abs_tol=0.01)}
+          assert not off, off"
+      - name: The report matches the saved results
+        run: |
+          priorlift report
+          git diff --exit-code docs/RESULTS.md results/summary.json

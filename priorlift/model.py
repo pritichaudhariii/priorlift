@@ -141,7 +141,14 @@ def build(
         alpha = as_xtensor(carryover, dims=("channel",))
         lam = as_xtensor(steepness, dims=("channel",))
         carried = geometric_adstock(x, alpha, l_max=CARRYOVER_WEEKS, dim="week", normalize=True)
-        shape = logistic_saturation(carried, lam).transpose("geo", "week", "channel").values
+        if capture:
+            # Search is answered the week it is bought. Left free, its carryover becomes
+            # another way to fit demand, and the posterior splits into separate modes.
+            lasting = as_xtensor(np.array([1.0, 1.0, 0.0]), dims=("channel",))
+            carried = carried * lasting + x * (1.0 - lasting)
+        saturated = logistic_saturation(carried, lam)
+        order = [saturated.dims.index(d) for d in ("geo", "week", "channel")]
+        shape = saturated.values.dimshuffle(order)  # type: ignore[no-untyped-call]
         response = geo_scale[:, None, :] * shape
         coefficient = pm.Deterministic(
             "coefficient",
@@ -151,32 +158,32 @@ def build(
         pm.Deterministic("geo_scale", geo_scale, dims=("geo", "channel"))
         media = (coefficient * response).sum(axis=2)
 
-        level = pm.Normal("level", 0.8, 0.3)
-        level_spread = pm.HalfNormal("level_spread", 0.3)
-        # Each geo has two years of weeks behind its level, so centring samples better.
-        geo_level = pm.Normal("geo_level", level, level_spread, dims="geo")
+        # ``level`` is a geo's average conversions including what media adds, which two
+        # years of weeks pin down without pooling. The level without media follows from
+        # the returns, exactly.
+        level = pm.Normal("level", 1.0, 0.5, dims="geo")
+        from_media = (returns * scales.spend).sum() / (value * scales.outcome)
+        geo_level = level - from_media
         effects = pm.Normal("control_effect", 0.0, 0.15, dims="control")
         base = geo_level[:, None] + (controls(data) * effects).sum(axis=2)
 
         # A week that is good everywhere is one observation, not thirty.
         week_spread = pm.HalfNormal("week_spread", 0.03)
-        week = week_spread * pm.Normal("z_week", 0.0, 1.0, dims="week")
+        shocks = pm.Normal("z_week", 0.0, 1.0, dims="week")
+        # Measured from their own average, so they cannot stand in for the level.
+        week = week_spread * (shocks - shocks[: outlook[0] + 1].mean())
 
         mean = scales.outcome * (base + week[None, :]) + media
         if capture:
-            # Only the sum of the causal and captured slopes is well measured. Sampling
-            # that sum, and letting the return move along it, keeps the sampler off a
-            # narrow ridge. The shift has unit Jacobian, so the prior is on ``captured``.
-            search_share = scales.spend[-1] / (value * scales.outcome)
-            slope = pm.Normal("search_slope", 0.0, 1.0)
-            captured = pm.Deterministic(
-                "captured_demand", slope - 0.6 * search_share * returns[CHANNELS.index("search")]
-            )
-            pm.Potential(
-                "captured_prior",
-                pm.logp(pm.Normal.dist(0.0, 0.3), captured)
-                - pm.logp(pm.Normal.dist(0.0, 1.0), slope),
-            )
+            # The data measures how conversions move with search spend, causal and captured
+            # together. Sampling that total and deriving the captured part keeps the
+            # sampler off a narrow ridge; the prior stays on the captured part, Normal(0, 0.3),
+            # because the shift between them has unit Jacobian.
+            search = CHANNELS.index("search")
+            share = scales.spend[search] / (value * scales.outcome)
+            slope = pm.Normal("search_slope", 0.0, 0.3)
+            captured = pm.Deterministic("captured_demand", slope - 0.6 * share * returns[search])
+            pm.Potential("captured_prior", (slope**2 - captured**2) / (2 * 0.3**2))
             captured_spread = pm.HalfNormal("captured_spread", 0.1)
             z_captured = pm.Normal("z_captured", 0.0, 1.0, dims="geo")
             by_geo = captured + captured_spread * z_captured
@@ -226,8 +233,7 @@ def fit(
         chains=chains,
         cores=cores,
         seed=seed,
-        target_accept=0.9,
-        low_rank_modified_mass_matrix=True,
+        target_accept=0.95,
         progress_bar=False,
     )
     return trace
@@ -239,7 +245,6 @@ SAMPLED = (
     "steepness",
     "effect_spread",
     "level",
-    "level_spread",
     "control_effect",
     "week_spread",
     "noise",

@@ -1,0 +1,179 @@
+{
+ "budget_learning_from_clicks": {
+  "best_bid": {
+   "1.0": 1.9,
+   "0.6": 1.07,
+   "1.5": 2.53,
+   "2.0": 2.53
+  },
+  "fixed_bid_share": {
+   "1.0": 1.0,
+   "0.6": 0.7478101943786375,
+   "1.5": 0.8128174741260819,
+   "2.0": 0.27870303336850044
+  },
+  "with_shocks": {
+   "fixed_bid": {
+    "mean": 0.8983375601619877,
+    "se": 0.0014744877542611843,
+    "beats_fixed": 0.0
+   },
+   "thompson": {
+    "mean": 0.8635294464635005,
+    "se": 0.003526388095481073,
+    "beats_fixed": 0.0
+   },
+   "thompson_forgetting": {
+    "mean": 0.7954238005642176,
+    "se": 0.0026908331953269023,
+    "beats_fixed": 0.0
+   },
+   "thompson_price_aware": {
+    "mean": 0.9534046503654982,
+    "se": 0.0005202728613691682,
+    "beats_fixed": 1.0
+   }
+  },
+  "without_shocks": {
+   "fixed_bid": {
+    "mean": 1.0,
+    "se": 0.0,
+    "beats_fixed": 0.0
+   },
+   "thompson": {
+    "mean": 0.985178822150765,
+    "se": 0.00010470699080087838,
+    "beats_fixed": 0.0
+   },
+   "thompson_forgetting": {
+    "mean": 0.9500164967523106,
+    "se": 0.00012861302980308778,
+    "beats_fixed": 0.0
+   },
+   "thompson_price_aware": {
+    "mean": 0.9852297683668017,
+    "se": 0.00010424102018135617,
+    "beats_fixed": 0.0
+   }
+  },
+  "years": 300
+ },
+ "budget_learning_from_conversions": {
+  "best_bid": {
+   "1.0": 1.9,
+   "0.6": 1.07,
+   "1.5": 2.53,
+   "2.0": 2.53
+  },
+  "fixed_bid_share": {
+   "1.0": 1.0,
+   "0.6": 0.7478101943786375,
+   "1.5": 0.8128174741260819,
+   "2.0": 0.27870303336850044
+  },
+  "with_shocks": {
+   "fixed_bid": {
+    "mean": 0.8983375601619877,
+    "se": 0.0014744877542611843,
+    "beats_fixed": 0.0
+   },
+   "thompson": {
+    "mean": 0.8385175310149238,
+    "se": 0.0034050539036350586,
+    "beats_fixed": 0.02666666666666667
+   },
+   "thompson_forgetting": {
+    "mean": 0.7646360948523887,
+    "se": 0.0021129551996460095,
+    "beats_fixed": 0.0
+   },
+   "thompson_price_aware": {
+    "mean": 0.9041376815716978,
+    "se": 0.0017865455981728867,
+    "beats_fixed": 0.5466666666666666
+   }
+  },
+  "without_shocks": {
+   "fixed_bid": {
+    "mean": 1.0,
+    "se": 0.0,
+    "beats_fixed": 0.0
+   },
+   "thompson": {
+    "mean": 0.9602597518068984,
+    "se": 0.0018722095261982342,
+    "beats_fixed": 0.0
+   },
+   "thompson_forgetting": {
+    "mean": 0.8260875681423806,
+    "se": 0.0009616320376443775,
+    "beats_fixed": 0.0
+   },
+   "thompson_price_aware": {
+    "mean": 0.9595569129239382,
+    "se": 0.002076745192059915,
+    "beats_fixed": 0.0
+   }
+  },
+  "years": 300
+ },
+ "no_budget_learning_from_clicks": {
+  "best_bid": {
+   "1.0": 3.37,
+   "0.6": 2.53,
+   "1.5": 3.37,
+   "2.0": 3.37
+  },
+  "fixed_bid_share": {
+   "1.0": 1.0,
+   "0.6": 0.9960321273569052,
+   "1.5": 1.0,
+   "2.0": 1.0
+  },
+  "with_shocks": {
+   "fixed_bid": {
+    "mean": 0.9992487896735617,
+    "se": 3.5394339342469055e-05,
+    "beats_fixed": 0.0
+   },
+   "thompson": {
+    "mean": 0.9757999791905748,
+    "se": 0.0010558929029490561,
+    "beats_fixed": 0.0
+   },
+   "thompson_forgetting": {
+    "mean": 0.9506738300511273,
+    "se": 0.001038390778066709,
+    "beats_fixed": 0.0
+   },
+   "thompson_price_aware": {
+    "mean": 0.9688268413208819,
+    "se": 0.0003151813472789524,
+    "beats_fixed": 0.0
+   }
+  },
+  "without_shocks": {
+   "fixed_bid": {
+    "mean": 1.0,
+    "se": 0.0,
+    "beats_fixed": 0.0
+   },
+   "thompson": {
+    "mean": 0.988306869323845,
+    "se": 0.00011900144221523835,
+    "beats_fixed": 0.0
+   },
+   "thompson_forgetting": {
+    "mean": 0.9612624613173056,
+    "se": 6.864078363875167e-05,
+    "beats_fixed": 0.0
+   },
+   "thompson_price_aware": {
+    "mean": 0.9882932396042104,
+    "se": 0.0001026112665209332,
+    "beats_fixed": 0.0
+   }
+  },
+  "years": 300
+ }
+}

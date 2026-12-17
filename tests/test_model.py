@@ -30,6 +30,8 @@ def test_coefficient_reproduces_the_roi_it_came_from(data, trace):
         kernel /= kernel.sum()
         x = data.spend[channel] / scales.spend[c]
         carried = np.stack([np.convolve(row, kernel)[: data.weeks] for row in x])
+        if channel == "search":  # no carryover when the capture term is on
+            carried = x
         decay = np.exp(-float(post["steepness"][c]) * carried)
         shape = (1 - decay) / (1 + decay) * post["geo_scale"].to_numpy()[:, c, None]
         worth = 80.0 * float(post["coefficient"][c]) * (shape * weight).sum()

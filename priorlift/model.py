@@ -26,6 +26,7 @@ from dataclasses import dataclass
 
 import arviz as az
 import numpy as np
+import nutpie
 import pymc as pm
 import pytensor.tensor as pt
 from pymc_marketing.mmm.transformers import geometric_adstock, logistic_saturation
@@ -152,9 +153,10 @@ def build(
 
         level = pm.Normal("level", 0.8, 0.3)
         level_spread = pm.HalfNormal("level_spread", 0.3)
-        z_level = pm.Normal("z_level", 0.0, 1.0, dims="geo")
+        # Each geo has two years of weeks behind its level, so centring samples better.
+        geo_level = pm.Normal("geo_level", level, level_spread, dims="geo")
         effects = pm.Normal("control_effect", 0.0, 0.15, dims="control")
-        base = (level + level_spread * z_level)[:, None] + (controls(data) * effects).sum(axis=2)
+        base = geo_level[:, None] + (controls(data) * effects).sum(axis=2)
 
         # A week that is good everywhere is one observation, not thirty.
         week_spread = pm.HalfNormal("week_spread", 0.03)
@@ -162,7 +164,19 @@ def build(
 
         mean = scales.outcome * (base + week[None, :]) + media
         if capture:
-            captured = pm.HalfNormal("captured_demand", 0.3)
+            # Only the sum of the causal and captured slopes is well measured. Sampling
+            # that sum, and letting the return move along it, keeps the sampler off a
+            # narrow ridge. The shift has unit Jacobian, so the prior is on ``captured``.
+            search_share = scales.spend[-1] / (value * scales.outcome)
+            slope = pm.Normal("search_slope", 0.0, 1.0)
+            captured = pm.Deterministic(
+                "captured_demand", slope - 0.6 * search_share * returns[CHANNELS.index("search")]
+            )
+            pm.Potential(
+                "captured_prior",
+                pm.logp(pm.Normal.dist(0.0, 0.3), captured)
+                - pm.logp(pm.Normal.dist(0.0, 1.0), slope),
+            )
             captured_spread = pm.HalfNormal("captured_spread", 0.1)
             z_captured = pm.Normal("z_captured", 0.0, 1.0, dims="geo")
             by_geo = captured + captured_spread * z_captured
@@ -204,17 +218,18 @@ def fit(
     seed: int = 1,
     cores: int | None = None,
 ) -> az.InferenceData:
-    with build(data, value, roi, capture):
-        trace: az.InferenceData = pm.sample(
-            draws=draws,
-            tune=tune,
-            chains=chains,
-            cores=cores,
-            random_seed=seed,
-            nuts_sampler="nutpie",
-            target_accept=0.9,
-            progressbar=False,
-        )
+    compiled = nutpie.compile_pymc_model(build(data, value, roi, capture))
+    trace: az.InferenceData = nutpie.sample(
+        compiled,
+        draws=draws,
+        tune=tune,
+        chains=chains,
+        cores=cores,
+        seed=seed,
+        target_accept=0.9,
+        low_rank_modified_mass_matrix=True,
+        progress_bar=False,
+    )
     return trace
 
 
